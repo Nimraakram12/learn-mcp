@@ -1,0 +1,2 @@
+# Local secrets go in .dev.vars (ignored by git). Copy this file to .dev.vars and fill in real values.
+# Step 01 has no secrets yet.
