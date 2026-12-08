@@ -1,0 +1,37 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-04",
+	"main": "src/index.ts",
+	// Today's date in UTC. No nodejs_compat flag: Node.js compatibility is on by default from 2026-08-04.
+	"compatibility_date": "2026-12-08",
+	"observability": {
+		"enabled": true
+	},
+	// Public settings (not secrets). .dev.vars overrides BETTER_AUTH_URL with localhost for `npm run dev`.
+	// BETTER_AUTH_SECRET is a secret: .dev.vars locally, `npx wrangler secret put BETTER_AUTH_SECRET` when deployed.
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-04.nimra-akram.workers.dev"
+	},
+	// Names of secrets the Worker needs (values are never stored here).
+	"secrets": {
+		"required": ["BETTER_AUTH_SECRET"]
+	},
+	// The notes store. Create it with: npx wrangler kv namespace create learn-mcp-step-04-notes
+	// then replace the id below with the one Wrangler prints. An ID is not a secret.
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "6da4aef141cf43008a8614fa8c832b33"
+		}
+	],
+	// Auth data only (users, sessions, companies, members, OAuth clients), never business data.
+	// Created with: npx wrangler d1 create learn-mcp-step-04-auth. An ID is not a secret.
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-04-auth",
+			"database_id": "3b181475-ff20-4439-8ed3-2acd337745a9",
+			"migrations_dir": "migrations"
+		}
+	]
+}
