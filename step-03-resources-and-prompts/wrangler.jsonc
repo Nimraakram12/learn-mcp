@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-03",
+	"main": "src/index.ts",
+	// Today's date in UTC. No nodejs_compat flag: Node.js compatibility is on by default from 2026-08-04.
+	"compatibility_date": "2026-12-07",
+	"observability": {
+		"enabled": true
+	},
+	// The notes store. Create it with: npx wrangler kv namespace create learn-mcp-step-03-notes
+	// then replace the id below with the one Wrangler prints. An ID is not a secret.
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "60e8389e4fb0404d8553eb6268894356"
+		}
+	]
+}
